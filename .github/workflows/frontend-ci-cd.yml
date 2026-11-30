@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'Client/**'
+      - 'frontend/**'
       - '.github/workflows/frontend-ci-cd.yml'
   workflow_dispatch:
 
@@ -26,18 +26,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Client/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        working-directory: Client
+        working-directory: frontend
         run: npm ci
 
       - name: Run security audit
-        working-directory: Client
+        working-directory: frontend
         run: npm audit --audit-level=high
 
       - name: Build frontend
-        working-directory: Client
+        working-directory: frontend
         run: npm run build
 
       - name: Configure AWS credentials
@@ -48,7 +48,7 @@ jobs:
 
       - name: Deploy to S3
         run: |
-          aws s3 sync Client/dist/ s3://starttech-frontend-bucket-sophiatfakoya13-2026/ --delete
+          aws s3 sync frontend/dist/ s3://starttech-frontend-bucket-sophiatfakoya13-2026/ --delete
 
       - name: Invalidate CloudFront cache
         run: |
