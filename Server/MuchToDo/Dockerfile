@@ -1,6 +1,6 @@
 
 # Build stage
-FROM golang:1.25.13-alpine AS builder
+FROM golang:1.27.4-alpine AS builder
 
 WORKDIR /app
 
